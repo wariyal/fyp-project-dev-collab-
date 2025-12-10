@@ -148,7 +148,7 @@ public function dev_index()
     }
     public function dev_projects_request()
     {
-        $tasks = Applyproject::where('developer_id', auth()->id())->get();
+        $tasks = Applyproject::where('developer_id', auth()->id())->where('status', '!=', 'accepted')->get();
 
         return view('developer.applyproject-request', compact('tasks'));
     }

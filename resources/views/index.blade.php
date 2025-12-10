@@ -65,7 +65,6 @@
         <h2>Platform Features</h2>
         <div class="feature-grid">
             <div class="feature-card">Post & Find Projects</div>
-            <div class="feature-card">Free Internships</div>
             <div class="feature-card">Freelance Tasks</div>
             <div class="feature-card">Task Boards</div>
             <div class="feature-card">Certificates</div>
@@ -74,26 +73,26 @@
     </section>
     <!-- Owners Section -->
     <section class="owners">
-        <h2>Meet The Owners</h2>
+        <h2>Meet The Team Members</h2>
         <div class="owner-cards">
             <div class="owner-card">
                 <img src="https://i.pravatar.cc/100?img=1" alt="Owner 1" />
-                <p>John Doe</p>
-                <span>Founder & CEO</span>
+                <p>Arisha Riaz</p>
+                <span>Frontend Developer</span>
             </div>
             <div class="owner-card">
                 <img src="https://i.pravatar.cc/100?img=2" alt="Owner 2" />
-                <p>Jane Smith</p>
-                <span>Co-Founder & CTO</span>
+                <p>M.Muzammil</p>
+                <span>Founder & CEO</span>
             </div>
             <div class="owner-card">
                 <img src="https://i.pravatar.cc/100?img=3" alt="Owner 3" />
-                <p>Mark Lee</p>
+                <p>M Wariyal</p>
                 <span>Lead Developer</span>
             </div>
             <div class="owner-card">
                 <img src="https://i.pravatar.cc/100?img=4" alt="Owner 4" />
-                <p>Lucy Brown</p>
+                <p>Syed Arbaz</p>
                 <span>Community Manager</span>
             </div>
         </div>
@@ -114,7 +113,7 @@
             <div class="project-grid">
                 <!-- Card 1 -->
                 <div class="project-card" data-category="ai">
-                    <img src="https://via.placeholder.com/300x180?text=AI+Chatbot" alt="AI Chatbot" />
+                    
                     <div class="project-info">
                         <h3>AI Chatbot</h3>
                         <p class="tech-tags">
@@ -124,12 +123,12 @@
                             <div class="progress" style="width: 45%;"></div>
                         </div>
                         <p class="progress-text">45% Complete</p>
-                        <a href="login.html" class="btn join-btn">Join Now</a>
+                        <a href="{{ url('/user/signup/create') }}"class="btn join-btn">Join Now</a>
                     </div>
                 </div>
                 <!-- Card 2 -->
                 <div class="project-card" data-category="web">
-                    <img src="https://via.placeholder.com/300x180?text=Portfolio+Site" alt="Portfolio Site" />
+                    
                     <div class="project-info">
                         <h3>Portfolio Website</h3>
                         <p class="tech-tags">
@@ -139,12 +138,12 @@
                             <div class="progress" style="width: 80%;"></div>
                         </div>
                         <p class="progress-text">80% Complete</p>
-                        <a href="login.html" class="btn join-btn">Join Now</a>
+                        <a href="{{ url('/user/signup/create') }}" class="btn join-btn">Join Now</a>
                     </div>
                 </div>
                 <!-- Card 3 -->
                 <div class="project-card" data-category="mobile">
-                    <img src="https://via.placeholder.com/300x180?text=Flutter+E-Commerce" alt="Flutter E-Commerce" />
+                
                     <div class="project-info">
                         <h3>Flutter E‑Commerce</h3>
                         <p class="tech-tags">
@@ -154,13 +153,13 @@
                             <div class="progress" style="width: 30%;"></div>
                         </div>
                         <p class="progress-text">30% Complete</p>
-                        <a href="login.html" class="btn join-btn">Join Now</a>
+                        <a href="{{ url('/user/signup/create') }}" class="btn join-btn">Join Now</a>
                     </div>
                 </div>
             </div>
             <!-- View All CTA -->
             <div class="view-all">
-                <a href="login.html" class="btn cta-btn">View All Projects</a>
+                <a href="{{ url('/user/signup/create') }}" class="btn cta-btn">View All Projects</a>
             </div>
         </div>
     </section>
@@ -171,17 +170,17 @@
             <div class="task">
                 <h4>Build Admin Dashboard</h4>
                 <p>Payment: $50</p>
-                <a href="#" class="apply-btn">Apply Now</a>
+                <a href="{{ url('/user/signup/create') }}"class="apply-btn">Apply Now</a>
             </div>
             <div class="task">
                 <h4>Fix UI Bugs</h4>
                 <p>Payment: $20</p>
-                <a href="#" class="apply-btn">Apply Now</a>
+                <a href="{{ url('/user/signup/create') }}" class="apply-btn">Apply Now</a>
             </div>
             <div class="task">
                 <h4>Fix UI Bugs</h4>
                 <p>Payment: $20</p>
-                <a href="#" class="apply-btn">Apply Now</a>
+                <a href="{{ url('/user/signup/create') }}" class="apply-btn">Apply Now</a>
             </div>
         </div>
     </section>

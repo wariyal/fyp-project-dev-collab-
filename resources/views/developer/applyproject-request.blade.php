@@ -25,19 +25,12 @@
         <!-- Projects Section -->
         <section class="projects-section">
             <div class="projects-header">
-                <h2>My Projects</h2>
-                <div class="projects-actions">
-                    <button class="btn btn-outline">
-                        <i class="fas fa-filter"></i> Filter
-                    </button>
-                    <button class="btn btn-outline">
-                        <i class="fas fa-plus"></i> New Project
-                    </button>
-                </div>
+                <h2>Appiled Projects Request</h2>
             </div>
 
             <div class="projects-grid">
                 @forelse ($tasks as $task)
+           @if($task->status != 'accepted')
                     <div class="project-card">
                         <h3>{{ $task->project->title }}</h3>
                         <div class="project-meta">
@@ -79,6 +72,7 @@
                             @endif
                         </div>
                     </div>
+            @endif
                 @empty
                     <p>No tasks assigned to you yet.</p>
                 @endforelse
@@ -125,6 +119,25 @@
             });
         });
     </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const profilePic = document.querySelector('.profile-pic');
+    const dropdown = document.querySelector('.dropdown-content');
+
+    profilePic.addEventListener('click', function (e) {
+        dropdown.classList.toggle('show');
+        e.stopPropagation();
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (e) {
+        if (!profilePic.contains(e.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+});
+</script>
+
 </body>
 
 </html>

@@ -56,15 +56,17 @@ ul {
 
 /* Sidebar */
 .sidebar {
-  width: 220px;
-  background-color: var(--sidebar-bg);
-  height: 100vh;
-  padding: 20px;
-  position: fixed;
-  overflow-y: auto;
-  transition: transform 0.3s ease;
-  z-index: 100;
+    position: fixed;
+    width: 200px;
+    height: 100vh;
+    background: var(--dark-light);
+    padding: 1.5rem 1rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: var(--transition);
+    left: 0;
 }
+
 
 .sidebar .logo {
   font-size: 22px;
@@ -109,6 +111,7 @@ ul {
 
 /* Top Bar */
 .top-bar {
+  margin: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -204,11 +207,10 @@ ul {
 
 .dropdown-content.show {
   display: block;
-}   
-
+}
 /* Certificates Section */
 .certificates-section {
-  padding: 20px 0;
+  padding: 10px 0;
   width: 100%;
   margin-left: 20px;
 }

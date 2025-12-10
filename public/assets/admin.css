@@ -24,16 +24,17 @@ ul {
 
 /* ====== SIDEBAR ====== */
 .sidebar {
-    width: 220px;
-    background: #1e1e1e;
-    height: 100vh;
     position: fixed;
-    padding: 20px;
-    overflow-y: auto;
-    transition: width 0.3s;
-    display: flex;
-    flex-direction: column;
+    width: 210px;
+    height: 100vh;
+    background: var(--dark-light);
+    padding: 1.5rem 1rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: var(--transition);
+    left: 0;
 }
+
 .sidebar.collapsed {
     width: 60px;
 }

@@ -9,16 +9,7 @@
     <link rel="stylesheet" href="{{ url('/assets/css/owner/tasks.css') }}" />
     <script defer src="{{ url('/assets/js/tasks.js') }}"></script>
     <style>
-        .modal {
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal.show {
-            display: flex;
-        }
-
+        /* ===== FLASH MESSAGES ===== */
         .flash-message {
             position: fixed;
             top: 20px;
@@ -28,10 +19,175 @@
             padding: 10px 20px;
             border-radius: 8px;
             z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 200px;
         }
 
         .flash-message.error {
             background: #e74c3c;
+        }
+
+        .flash-message button {
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 18, 18, 0.85);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-content {
+            background: #1e1e1e;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-modal:hover {
+            color: #2ecc71;
+        }
+
+        #modalTitle {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #2ecc71;
+            text-align: center;
+        }
+
+        /* ===== FORM ===== */
+        #taskForm .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        #taskForm label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        #taskForm input,
+        #taskForm select,
+        #taskForm textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        #taskForm input:focus,
+        #taskForm select:focus,
+        #taskForm textarea:focus {
+            outline: none;
+            border-color: #2ecc71;
+            box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .cancel-btn,
+        .submit-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .cancel-btn {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .cancel-btn:hover {
+            background: #c0392b;
+        }
+
+        .submit-btn {
+            background: #2ecc71;
+            color: #121212;
+        }
+
+        .submit-btn:hover {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        @media screen and (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
@@ -47,9 +203,7 @@
 
     <!-- Main Content -->
     <div class="main-content">
-        <!-- Top Bar -->
-            @include('owner.layout.topbar')
-
+        @include('owner.layout.topbar')
 
         <!-- Flash Messages -->
         @if (session('success'))
@@ -85,13 +239,11 @@
                 @else
                     <div class="task-list">
                         @foreach ($tasks as $task)
-                            <div class="task-card" data-status="{{ $task->status }}"
-                                data-project="{{ $task->project_id }}">
+                            <div class="task-card" data-status="{{ $task->status }}" data-project="{{ $task->project_id }}">
                                 <div class="task-card-header">
                                     <h4>{{ $task->title }}</h4>
                                     <div class="task-actions">
-                                        <a href="{{ url('/owner/delete-task', $task->id) }}" class="action-btn delete"
-                                            onclick="return confirm('Are you sure you want to delete this task?')">
+                                        <a href="{{ url('/owner/delete-task', $task->id) }}" class="action-btn delete" onclick="return confirm('Are you sure you want to delete this task?')">
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -99,17 +251,8 @@
                                 <p class="task-description">{{ Str::limit($task->description, 100) }}</p>
                                 <div class="task-footer">
                                     <div>
-                                        <p>Status:
-                                            <span class="status {{ str_replace('_', '-', $task->status) }}">
-                                                {{ ucfirst(str_replace('_', ' ', $task->status)) }}
-                                            </span>
-                                        </p>
-                                        <p>Deadline:
-                                            <span
-                                                class="deadline {{ $task->deadline && $task->deadline < now() && $task->status != 'completed' ? 'overdue' : '' }}">
-                                                {{ optional($task->deadline)->format('M d, Y H:i') ?? 'No Deadline' }}
-                                            </span>
-                                        </p>
+                                        <p>Status: <span class="status {{ str_replace('_', '-', $task->status) }}">{{ ucfirst(str_replace('_', ' ', $task->status)) }}</span></p>
+                                        <p>Deadline: <span class="deadline {{ $task->deadline && $task->deadline < now() && $task->status != 'completed' ? 'overdue' : '' }}">{{ optional($task->deadline)->format('M d, Y H:i') ?? 'No Deadline' }}</span></p>
                                     </div>
                                     <div class="task-team">
                                         <i class="fas fa-users"></i> {{ $task->team->developer->name ?? 'Unknown' }}
@@ -168,8 +311,7 @@
 
                 <div class="form-group">
                     <label for="description">Task Description</label>
-                    <textarea name="description" id="description" rows="3"
-                        placeholder="Enter task description (optional)"></textarea>
+                    <textarea name="description" id="description" rows="3" placeholder="Enter task description (optional)"></textarea>
                 </div>
 
                 <div class="form-actions">
@@ -182,7 +324,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Toggle sidebar on mobile
             const menuToggle = document.querySelector('.mobile-menu-toggle');
             const sidebar = document.querySelector('.sidebar');
             if (menuToggle && sidebar) {
@@ -191,7 +332,6 @@
                 });
             }
 
-            // Close flash messages
             document.querySelectorAll('.close-flash').forEach(btn => {
                 btn.addEventListener('click', () => btn.parentElement.style.display = 'none');
             });

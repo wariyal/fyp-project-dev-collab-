@@ -76,5 +76,24 @@
       window.addEventListener('resize', checkScreenSize);
     });
   </script>
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const profilePic = document.querySelector('.profile-pic');
+    const dropdown = document.querySelector('.dropdown-content');
+
+    profilePic.addEventListener('click', function (e) {
+        dropdown.classList.toggle('show');
+        e.stopPropagation();
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (e) {
+        if (!profilePic.contains(e.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+});
+</script>
+
 </body>
 </html>

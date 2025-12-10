@@ -1,3 +1,4 @@
+@if(Auth::check() && Auth::user()->role == 'owner')
   <div class="top-bar">
             <div class="greeting">Welcome , <strong>{{ Auth::user()->name }}</strong></div>
             <div class="profile-section">
@@ -13,3 +14,4 @@
                 </div>
             </div>
         </div>
+        @endif

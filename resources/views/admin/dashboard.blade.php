@@ -25,7 +25,7 @@
             <li><a id="nav-team"><i class="fas fa-users-cog"></i><span class="nav-label">Team</span></a></li>
             <li><a id="nav-feedback"><i class="fas fa-comments"></i><span class="nav-label">Feedback</span></a></li>
             <li><a id="nav-profile"><i class="fas fa-user-circle"></i><span class="nav-label">Profile</span></a></li>
-            <li><a id="nav-tickets"><i class="fas fa-ticket-alt"></i><span class="nav-label">apply project </span></a>
+            <li><a id="nav-tickets"><i class="fas fa-ticket-alt"></i><span class="nav-label">Apply project </span></a>
             </li>
         </ul>
         <div class="logout">
@@ -36,12 +36,16 @@
     <!-- MAIN CONTENT -->
     <div class="main-content">
         <div class="top-bar">
-            <h2 id="page-title"> Welcome back, <strong>{{ Auth::user()->name }}</strong>!</h2>
+            <h2 id="page-title">
+                Welcome back, <strong>{{ Auth::user()->name ?? 'Guest' }}</strong>!
+            </h2>
             <div class="welcome-card">
                 <div class="date" id="today-date"></div>
             </div>
             <div class="profile-section">
-                <div class="profile-pic">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
+                <div class="profile-pic">
+                    {{ Auth::check() ? strtoupper(substr(Auth::user()->name, 0, 1)) : 'G' }}
+                </div>
             </div>
         </div>
 
@@ -180,7 +184,7 @@
                             <th>Project</th>
                             <th>Assignee</th>
                             <th>Status</th>
-                            <th>Due Date</th>
+                            {{-- <th>Due Date</th> --}}
                         </tr>
                     </thead>
                     <tbody>
@@ -193,7 +197,7 @@
                                     {{ $task->team->name ?? ($task->owner->name ?? 'N/A') }}
                                 </td>
                                 <td>{{ ucfirst($task->status) }}</td>
-                                <td>{{ $task->deadline ? $task->deadline->format('Y-m-d') : 'No Deadline' }}</td>
+                                {{-- <td>{{ $task->deadline ? $task->deadline->format('Y-m-d') : 'No Deadline' }}</td> --}}
                             </tr>
                         @empty
                             <tr>
@@ -310,7 +314,7 @@
                         @forelse($certificate  as $req)
                             <tr>
                                 <td>{{ $req->certificate_name }}</td>
-                                <td>{{ $req->user->name }}</td>
+                                <td>{{ $req->user->name ?? 'Unknown User' }}</td>
                                 <td>
                                     @if ($req->status == 'pending')
                                         <span class="pending">Pending</span>
@@ -420,18 +424,23 @@
                 <h3>Admin Profile</h3>
 
                 <div class="profile-info">
-                    <p><strong>Name:</strong> {{ $admin->name }}</p>
-                    <p><strong>Email:</strong> {{ $admin->email }}</p>
-                    <p><strong>Role:</strong> {{ ucfirst($admin->role) }}</p>
+                    <p><strong>Name:</strong> {{ $admin->name ?? 'Unknown User Name' }}</p>
+                    <p><strong>Email:</strong> {{ $admin->email ?? 'Unknown User Email' }}</p>
+                    <p><strong>Role:</strong> {{ ucfirst($admin->role ?? 'Unknown Role') }}</p>
                     <p><strong>Status:</strong>
-                        @if ($admin->status == 1)
+                        @if (isset($admin) && $admin->status == 1)
                             <span class="active">Active</span>
-                        @else
+                        @elseif(isset($admin))
                             <span class="inactive">Inactive</span>
+                        @else
+                            <span class="inactive">Unknown Status</span>
                         @endif
                     </p>
-                    <p><strong>Joined On:</strong> {{ $admin->created_at->format('d M Y') }}</p>
+                    <p><strong>Joined On:</strong>
+                        {{ isset($admin) && $admin->created_at ? $admin->created_at->format('d M Y') : 'Unknown Date' }}
+                    </p>
                 </div>
+
             </div>
         </section>
 

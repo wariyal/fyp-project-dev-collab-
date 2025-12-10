@@ -19,6 +19,7 @@
             font-weight: bold;
             transition: 0.3s;
             margin-bottom: 15px;
+            margin-top: 25px;
         }
 
         .btn-add:hover {
@@ -104,6 +105,7 @@
 
         /* ==== TABLE ==== */
         .record-table {
+          
             width: 100%;
             border-collapse: collapse;
             background: var(--card-bg);
@@ -151,10 +153,10 @@
         @include('developer.layout.topbar')
 
         <!-- Add Record Button -->
-        <button class="btn-add" onclick="openModal()">+ Add Certificate Request</button>
+        <button style="margin-left: 5px"  class="btn-add" onclick="openModal()">+ Add Certificate Request</button>
 
         <!-- Records Table -->
-        <h2>📋 Your Certificate Requests</h2>
+        <h2 >📋 Your Certificate Requests</h2>
         <table class="record-table">
             <thead>
                 <tr>
@@ -293,6 +295,25 @@
             ownerIdInput.value = ownerId; // Submit owner's ID
         });
     </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const profilePic = document.querySelector('.profile-pic');
+    const dropdown = document.querySelector('.dropdown-content');
+
+    profilePic.addEventListener('click', function (e) {
+        dropdown.classList.toggle('show');
+        e.stopPropagation();
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (e) {
+        if (!profilePic.contains(e.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+});
+</script>
+
 </body>
 
 </html>

@@ -1,3 +1,4 @@
+@if(Auth::check() && Auth::user()->role == 'owner')
 <div class="sidebar">
   <div class="logo">🚀 DevCollab</div>
     <ul class="nav-links">
@@ -12,3 +13,4 @@
       <li><a href="{{ url('/user/logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
     </ul>
   </div>
+@endif

@@ -15,7 +15,7 @@
   <!-- Main Content -->
   <div class="main-content">
     <!-- Top Bar -->
- @include('developer.layout.topbar')
+    @include('developer.layout.topbar')
 
 <div class="notification-list">
     @forelse($feedbacks as $fb)
@@ -42,5 +42,24 @@
     <p>No feedback available yet.</p>
     @endforelse
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const profilePic = document.querySelector('.profile-pic');
+    const dropdown = document.querySelector('.dropdown-content');
+
+    profilePic.addEventListener('click', function (e) {
+        dropdown.classList.toggle('show');
+        e.stopPropagation();
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (e) {
+        if (!profilePic.contains(e.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+});
+</script>
+
 </body>
 </html>

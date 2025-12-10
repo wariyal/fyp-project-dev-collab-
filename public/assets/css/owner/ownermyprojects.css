@@ -57,15 +57,17 @@ ul {
 
 /* Sidebar */
 .sidebar {
-  width: 220px;
-  background-color: var(--sidebar-bg);
-  height: 100vh;
-  padding: 20px;
-  position: fixed;
-  overflow-y: auto;
-  transition: transform 0.3s ease;
-  z-index: 100;
+    position: fixed;
+    width: 210px;
+    height: 100vh;
+    background: var(--dark-light);
+    padding: 1.5rem 1rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: var(--transition);
+    left: 0;
 }
+
 
 .sidebar .logo {
   font-size: 22px;
@@ -110,6 +112,7 @@ ul {
 
 /* Top Bar */
 .top-bar {
+ margin-top: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -56,6 +56,7 @@
     @if($cert->status == 'pending')
         <a href="{{ url('/certificate/request/approved',$cert->id) }}" 
            class="btn-approve">Approve</a>
+          <br>
         <a href="{{ url('/certificate/request/reject',$cert->id) }}" 
            class="btn-reject">Reject</a>
     @endif
@@ -98,17 +99,20 @@
 
 <style>
   .record-table {
-    width: 95%;
+    width: 80%;
     border-collapse: collapse;
     background: var(--card-bg);
     border-radius: var(--border-radius);
     overflow: hidden;
+    margin-left: -25px
+   
   }
   .record-table th, .record-table td {
     padding: 10px;
     text-align: center;
     border-bottom: 1px solid #333;
     font-size: 14px;
+    margin-right: 10px
   }
   .record-table th {
     background: var(--sidebar-bg);
@@ -124,6 +128,8 @@
     font-weight: bold;
     transition: 0.3s;
     margin-right: 5px;
+    margin: 5px;
+    
 }
 
 .btn-approve:hover {

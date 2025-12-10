@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="{{ url('/assets/css/owner/feedback.css')}}" />
   <style>
     /* Basic table & modal styles */
-    .task-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .task-table { width: 100%; border-collapse: collapse; margin-top: 30px; margin-left: -20px }
     .task-table th, .task-table td { padding: 10px; text-align: center; border: 1px solid #333; }
     .status.complete { color: green; font-weight: bold; }
     .status.in-progress { color: orange; font-weight: bold; }
@@ -34,7 +34,7 @@
     @include('owner.layout.topbar')
 
     <div class="task-section">
-      <h2>Submitted Tasks</h2>
+      <h2 style="margin-top: 40px">Submitted Tasks</h2>
       <table class="task-table">
         <thead>
           <tr>
